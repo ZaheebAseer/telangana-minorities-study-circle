@@ -690,7 +690,7 @@ header.site.is-scrolled {
   grid-template-columns: 0.92fr 1.18fr;
   align-items: center;
   gap: 52px;
-  padding-top: 76px;
+  padding-top: 34px;
   padding-bottom: 44px;
 }
 
@@ -829,7 +829,7 @@ header.site.is-scrolled {
 @media (max-width: 680px) {
   .hero .wrap {
     grid-template-columns: 1fr;
-    padding-top: 48px;
+    padding-top: 30px;
   }
   .hero-visual { margin-top: 12px; }
   .hero-slideshow { height: 400px; }
@@ -1884,7 +1884,7 @@ footer ul li a:hover {
   }
 
   .hero .wrap {
-    padding-top: 55px;
+    padding-top: 30px;
     padding-bottom: 45px;
   }
 
@@ -3238,3 +3238,70 @@ footer ul li a:hover {
 .foot-social a:hover { transform: translateY(-2px); }
 .foot-social a.social-disabled { opacity: .45; cursor: default; }
 .foot-social a.social-disabled:hover { transform: none; }
+
+
+/* Home quick links: a compact two-by-two row immediately below the navigation */
+.home-shortcuts-bar {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(135deg, #082F52 0%, #0A3D66 55%, #0E4A7D 100%);
+  padding: 12px 0 10px;
+  margin: 0;
+}
+.home-shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, max-content));
+  align-items: center;
+  justify-content: start;
+  gap: 10px 12px;
+}
+.hero-quick-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.10);
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.hero-quick-link:hover {
+  background: rgba(255,255,255,.19);
+  border-color: rgba(255,255,255,.8);
+  transform: translateY(-2px);
+}
+.hero-quick-icon { font-size: 16px; line-height: 1; }
+.hero-quick-arrow { opacity: .8; font-size: 12px; }
+.home-shortcuts-grid > a:last-child {
+  display: inline-flex !important;
+  margin: 0 !important;
+  justify-self: start;
+}
+@media (max-width: 680px) {
+  .home-shortcuts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero-quick-link,
+  .home-shortcuts-grid > a:last-child {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 12px;
+    padding: 9px 10px;
+    white-space: normal;
+  }
+}
+@media (max-width: 420px) {
+  .home-shortcuts-grid { grid-template-columns: 1fr; }
+}
