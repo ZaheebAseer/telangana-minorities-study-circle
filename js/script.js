@@ -422,6 +422,31 @@ document.addEventListener('DOMContentLoaded', () => {
     countEls.forEach(el => countIO.observe(el));
   }
 
+  // Skill Development Courses announcement: show once per browser tab session.
+  const coursePopup = document.getElementById('courseAnnouncementPopup');
+  if (coursePopup && !sessionStorage.getItem('tgmscCoursePopupShown')) {
+    const closeCoursePopup = () => {
+      coursePopup.classList.remove('is-visible');
+      coursePopup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('course-popup-open');
+    };
+    const closeButton = coursePopup.querySelector('.course-announcement-close');
+    if (closeButton) closeButton.addEventListener('click', closeCoursePopup);
+    coursePopup.addEventListener('click', (event) => {
+      if (event.target === coursePopup) closeCoursePopup();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && coursePopup.classList.contains('is-visible')) closeCoursePopup();
+    });
+    window.setTimeout(() => {
+      coursePopup.classList.add('is-visible');
+      coursePopup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('course-popup-open');
+      sessionStorage.setItem('tgmscCoursePopupShown', '1');
+      if (closeButton) closeButton.focus();
+    }, 350);
+  }
+
   // Sticky header shadow once the page scrolls
   const siteHeader = document.querySelector('header.site');
   if (siteHeader) {
